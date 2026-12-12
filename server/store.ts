@@ -30,6 +30,23 @@ export interface Store {
 const MAX_EVENTS = 5000;
 
 // ─── Redis (Upstash, over HTTP — works great in serverless) ───────────
+/**
+ * With automaticDeserialization off, HGETALL comes back as Redis's raw flat
+ * [field, value, field, value, …] array (or null), not an object. Normalize it.
+ */
+async function hgetallStrings(redis: Redis, key: string): Promise<Record<string, string>> {
+  const raw = (await redis.hgetall(key)) as unknown;
+  if (!raw) return {};
+  if (Array.isArray(raw)) {
+    const out: Record<string, string> = {};
+    for (let i = 0; i + 1 < raw.length; i += 2) out[String(raw[i])] = String(raw[i + 1]);
+    return out;
+  }
+  return Object.fromEntries(
+    Object.entries(raw as Record<string, unknown>).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)])
+  );
+}
+
 function redisStore(redis: Redis): Store {
   const K = {
     voters: "vv:voters", // hash voterId → JSON Voter
@@ -44,8 +61,14 @@ function redisStore(redis: Redis): Store {
       await redis.hset(K.voters, { [v.id]: JSON.stringify(v) });
     },
     async listVoters() {
-      const all = (await redis.hgetall<Record<string, string>>(K.voters)) ?? {};
-      return Object.values(all).map((s) => JSON.parse(s) as Voter);
+      const all = await hgetallStrings(redis, K.voters);
+      return Object.values(all).flatMap((s) => {
+        try {
+          return [JSON.parse(s) as Voter];
+        } catch {
+          return []; // skip a corrupt row rather than take down the admin view
+        }
+      });
     },
     async addVote(voterId, albumId, at, cap) {
       const created = await redis.hsetnx(K.mine(voterId), albumId, String(at));
@@ -69,7 +92,7 @@ function redisStore(redis: Redis): Store {
       return (await redis.hkeys(K.mine(voterId))) ?? [];
     },
     async allVotes() {
-      const all = (await redis.hgetall<Record<string, string>>(K.all)) ?? {};
+      const all = await hgetallStrings(redis, K.all);
       return Object.entries(all).map(([k, at]) => {
         const [voterId, albumId] = k.split("|");
         return { voterId, albumId, at: Number(at) };
