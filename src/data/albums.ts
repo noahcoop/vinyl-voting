@@ -26,6 +26,9 @@ export const ALBUMS: Album[] = [
   { id: "is-this-it", title: "Is This It", artist: "The Strokes", sortArtist: "strokes", year: 2001, genre: "Indie Rock", search: { artist: "The Strokes", album: "Is This It" } },
   { id: "low-end-theory", title: "The Low End Theory", artist: "A Tribe Called Quest", sortArtist: "tribe called quest", year: 1991, genre: "Hip-Hop", search: { artist: "A Tribe Called Quest", album: "The Low End Theory" } },
   { id: "cmiygl", title: "Call Me If You Get Lost", artist: "Tyler, The Creator", sortArtist: "tyler the creator", year: 2021, genre: "Hip-Hop", search: { artist: "Tyler, The Creator", album: "Call Me If You Get Lost" } },
+  { id: "divine-feminine", title: "The Divine Feminine", artist: "Mac Miller", sortArtist: "mac miller", year: 2016, genre: "Hip-Hop", search: { artist: "Mac Miller", album: "The Divine Feminine" } },
+  { id: "forest-hills-drive", title: "2014 Forest Hills Drive", artist: "J. Cole", sortArtist: "j. cole", year: 2014, genre: "Hip-Hop", search: { artist: "J. Cole", album: "2014 Forest Hills Drive" } },
+  { id: "college-dropout", title: "The College Dropout", artist: "Kanye West", sortArtist: "kanye west", year: 2004, genre: "Hip-Hop", search: { artist: "Kanye West", album: "The College Dropout" } },
 ];
 
 /** Jukebox selection codes (A1…B7), assigned once in A–Z order so they never shuffle. */
