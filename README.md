@@ -34,7 +34,7 @@ Before the party, open the Host Booth and make sure there's **no** "in-memory st
 |---|---|
 | **Guests** | Enter a name, which is saved in localStorage so returning guests skip the step. The server issues an HMAC-signed token. |
 | **Voting** | Each guest gets **5 quarters** and puts one per record. Taking a quarter back frees it up. |
-| **Trending** | Active votes, exponentially decayed with a 20-minute half-life. Guests see a top-5 with 1–3 🔥 and no numbers. |
+| **Trending** | Active votes, exponentially decayed with a 2-hour half-life. Guests see a top-5 with 1–3 🔥 and no numbers. |
 | **Host Booth** | Type `admin` as your name and a password field appears. It shows totals, trending scores, a recent-activity log, each guest's picks, and a reset button. |
 | **Sorting** | Artist (default; A–Z, ignores "The", "A" and "Ms."), year (newest first), genre, or 🔥 hot. |
 

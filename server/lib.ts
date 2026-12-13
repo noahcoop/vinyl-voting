@@ -5,7 +5,7 @@ import type { ActiveVote } from "./store.js";
 /** How many records each guest can have selected at once ("quarters"). */
 export const QUARTERS = 5;
 /** Trending decays with this half-life, so fresh votes matter more. */
-export const TRENDING_HALF_LIFE_MIN = 20;
+export const TRENDING_HALF_LIFE_MIN = 120;
 
 export const ALBUM_IDS = new Set(ALBUMS.map((a) => a.id));
 

@@ -104,7 +104,7 @@ export default function Admin({ pw, onExit }: { pw: string; onExit: () => void }
         {tab === "trending" &&
           (data?.trending.length ? (
             <>
-              <p className="muted small">Recent votes weigh more (20-minute half-life). This is what drives the guests' flames.</p>
+              <p className="muted small">Recent votes weigh more (2-hour half-life). This is what drives the guests' flames.</p>
               {data.trending.map((t, i) => {
                 const album = byId.get(t.albumId);
                 if (!album) return null;
